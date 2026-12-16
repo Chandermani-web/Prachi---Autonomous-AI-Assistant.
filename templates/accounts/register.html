@@ -1,25 +1,20 @@
-{% extends 'base.html' %}
+{% extends 'base.html' %} {% block title %} Create account · Astra {% endblock
+%} {% block content %}
+<main class="auth-wrap">
+  <form method="post" class="auth-card">
+    {% csrf_token %}
 
-{% block title %}
-  Create account · Astra
-{% endblock %}
+    <div class="sparkle">✦</div>
+    <p class="eyebrow">GET STARTED</p>
+    <h1>Create your account</h1>
 
-{% block content %}
-  <main class="auth-wrap">
-    <form method="post" class="auth-card">
-      {% csrf_token %}
+    {{ form.as_p }}
 
-      <div class="sparkle">✦</div>
-      <p class="eyebrow">GET STARTED</p>
-      <h1>Create your account</h1>
-
-      {{ form.as_p }}
-
-      <button class="primary-btn">Create account</button>
-      <p class="muted">
-        Already registered?
-        <a href="{% url 'login' %}">Sign in</a>
-      </p>
-    </form>
-  </main>
+    <button class="primary-btn">Create account</button>
+    <p class="muted">
+      Already registered?
+      <a href="{% url 'login' %}">Sign in</a>
+    </p>
+  </form>
+</main>
 {% endblock %}

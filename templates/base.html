@@ -2,37 +2,33 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>{% block title %}Astra{% endblock %}</title>
-    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+    <link rel="stylesheet" href="{% static 'css/app.css' %}" />
   </head>
   <body>
     {% if user.is_authenticated %}
-      <header class="topbar">
-        <a class="brand" href="{% url 'dashboard' %}">
-          <span class="brand-mark">✦</span>
-          ASTRA
-        </a>
-        <nav>
-          <a href="{% url 'profile' %}">Profile</a>
-          <a href="{% url 'google_connect' %}">Connect Gmail</a>
-          <form method="post" action="{% url 'logout' %}">
-            {% csrf_token %}
-            <button class="nav-button">Log out</button>
-          </form>
-        </nav>
-      </header>
-    {% endif %}
-
-    {% if messages %}
-      <div class="flash-wrap">
-        {% for message in messages %}
-          <div class="flash">{{ message }}</div>
-        {% endfor %}
-      </div>
-    {% endif %}
-
-    {% block content %}{% endblock %}
+    <header class="topbar">
+      <a class="brand" href="{% url 'dashboard' %}">
+        <span class="brand-mark">✦</span>
+        ASTRA
+      </a>
+      <nav>
+        <a href="{% url 'profile' %}">Profile</a>
+        <a href="{% url 'google_connect' %}">Connect Gmail</a>
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button class="nav-button">Log out</button>
+        </form>
+      </nav>
+    </header>
+    {% endif %} {% if messages %}
+    <div class="flash-wrap">
+      {% for message in messages %}
+      <div class="flash">{{ message }}</div>
+      {% endfor %}
+    </div>
+    {% endif %} {% block content %}{% endblock %}
   </body>
 </html>
