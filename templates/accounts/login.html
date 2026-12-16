@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Sign in · Astra
+{% endblock %}
+
+{% block content %}
+  <main class="auth-wrap">
+    <form method="post" class="auth-card">
+      {% csrf_token %}
+
+      <div class="sparkle">✦</div>
+      <p class="eyebrow">WELCOME BACK</p>
+      <h1>Sign in to Astra</h1>
+
+      {{ form.as_p }}
+
+      {% if form.errors %}
+        <p class="error">Username or password is incorrect.</p>
+      {% endif %}
+
+      <button class="primary-btn">Sign in</button>
+      <p class="muted">
+        New here?
+        <a href="{% url 'register' %}">Create an account</a>
+      </p>
+    </form>
+  </main>
+{% endblock %}

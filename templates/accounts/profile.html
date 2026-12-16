@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Profile · Astra
+{% endblock %}
+
+{% block content %}
+  <main class="auth-wrap">
+    <form method="post" class="auth-card">
+      {% csrf_token %}
+
+      <p class="eyebrow">ACCOUNT</p>
+      <h1>Your profile</h1>
+      <p class="muted">{{ user.email }}</p>
+
+      {{ form.as_p }}
+
+      <button class="primary-btn">Save profile</button>
+    </form>
+  </main>
+{% endblock %}
