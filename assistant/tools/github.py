@@ -1,6 +1,8 @@
 import requests
 from django.conf import settings
+from github import Github
 from langchain_core.tools import tool
+
 BASE="https://api.github.com"
 def _headers():
     if not settings.GITHUB_TOKEN: raise RuntimeError("GITHUB_TOKEN is not configured")
@@ -18,7 +20,6 @@ def github_list_commits(owner: str, repo: str, limit: int=5) -> str:
 @tool
 def github_get_file(owner: str, repo: str, path: str, branch: str="main") -> str:
     """Read a text file from a GitHub repository."""
-    from github import Github
     if not settings.GITHUB_TOKEN: raise RuntimeError("GITHUB_TOKEN is not configured")
     content=Github(settings.GITHUB_TOKEN).get_repo(f"{owner}/{repo}").get_contents(path,ref=branch)
     if isinstance(content,list): return str([x.path for x in content])

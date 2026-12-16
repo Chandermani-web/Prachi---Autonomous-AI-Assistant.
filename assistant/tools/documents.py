@@ -1,11 +1,16 @@
+import csv
+import io
 from pathlib import Path
+
 from django.conf import settings
+from docx import Document
 from langchain_core.tools import tool
+from openpyxl import Workbook
+
 ROOT=Path(settings.WORKSPACE_ROOT).resolve()/"generated"; ROOT.mkdir(parents=True,exist_ok=True)
 @tool
 def create_word_document(filename: str, title: str, content: str) -> str:
     """Create a DOCX document in the workspace generated folder."""
-    from docx import Document
     name=Path(filename).name
     if not name.lower().endswith(".docx"): name += ".docx"
     path=(ROOT/name).resolve()
@@ -16,8 +21,6 @@ def create_word_document(filename: str, title: str, content: str) -> str:
 @tool
 def create_excel_workbook(filename: str, sheet_name: str, csv_rows: str) -> str:
     """Create an XLSX workbook from comma-separated rows (first row is header)."""
-    import csv,io
-    from openpyxl import Workbook
     name=Path(filename).name
     if not name.lower().endswith(".xlsx"): name += ".xlsx"
     path=(ROOT/name).resolve()

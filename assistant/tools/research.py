@@ -1,10 +1,12 @@
 from django.conf import settings
 from langchain_core.tools import tool
+from tavily import TavilyClient
+
+
 @tool
 def web_research(query: str, max_results: int=6) -> str:
     """Search the web with Tavily and return relevant sources with URLs and snippets."""
     if not settings.TAVILY_API_KEY: raise RuntimeError("TAVILY_API_KEY is not configured")
-    from tavily import TavilyClient
     data=TavilyClient(api_key=settings.TAVILY_API_KEY).search(query,search_depth="advanced",max_results=max(1,min(max_results,10)))
     return str([{"title":x.get("title"),"url":x.get("url"),"content":x.get("content")} for x in data.get("results",[])])
 @tool

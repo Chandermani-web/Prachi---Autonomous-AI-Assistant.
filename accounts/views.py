@@ -1,7 +1,9 @@
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import render, redirect
-from .forms import RegisterForm, ProfileForm
+from django.shortcuts import redirect, render
+
+from .forms import ProfileForm, RegisterForm
+
 
 def register(request):
     form=RegisterForm(request.POST or None)

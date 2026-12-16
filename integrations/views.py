@@ -1,12 +1,15 @@
 import json
+
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import redirect
 from django.http import HttpResponseBadRequest
-from google_auth_oauthlib.flow import Flow
+from django.shortcuts import redirect
 from google.oauth2.credentials import Credentials
+from google_auth_oauthlib.flow import Flow
+
 from .models import GoogleCredential
+
 SCOPES=["https://www.googleapis.com/auth/gmail.readonly","https://www.googleapis.com/auth/gmail.compose","https://www.googleapis.com/auth/gmail.modify"]
 def _client_config():
     return {"web":{"client_id":settings.GOOGLE_CLIENT_ID,"client_secret":settings.GOOGLE_CLIENT_SECRET,"auth_uri":"https://accounts.google.com/o/oauth2/auth","token_uri":"https://oauth2.googleapis.com/token","redirect_uris":[settings.GOOGLE_REDIRECT_URI]}}

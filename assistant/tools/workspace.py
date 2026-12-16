@@ -1,6 +1,8 @@
 from pathlib import Path
+
 from django.conf import settings
 from langchain_core.tools import tool
+
 ROOT=Path(settings.WORKSPACE_ROOT).resolve(); ROOT.mkdir(parents=True,exist_ok=True)
 def safe_path(path):
     p=(ROOT/path).resolve()

@@ -1,7 +1,9 @@
 from django.conf import settings
-from langchain_openai import ChatOpenAI
 from langchain_groq import ChatGroq
+from langchain_huggingface import HuggingFaceEndpointEmbeddings
 from langchain_mistralai import ChatMistralAI
+from langchain_openai import ChatOpenAI
+
 
 def conversation_model():
     if settings.OPENROUTER_API_KEY:
@@ -15,6 +17,5 @@ def summarization_model():
     if settings.MISTRAL_API_KEY: return ChatMistralAI(model=settings.MISTRAL_MODEL,api_key=settings.MISTRAL_API_KEY,temperature=0.3,max_retries=2)
     return conversation_model()
 def embedder():
-    from langchain_huggingface import HuggingFaceEndpointEmbeddings
     if not settings.HUGGINGFACE_API_KEY: raise RuntimeError("Configure HUGGINGFACE_API_KEY first")
     return HuggingFaceEndpointEmbeddings(model=settings.HUGGINGFACE_EMBEDDING_MODEL,huggingfacehub_api_token=settings.HUGGINGFACE_API_KEY)

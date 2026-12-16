@@ -1,11 +1,14 @@
 import base64
+from contextvars import ContextVar
 from email.mime.text import MIMEText
+
 from django.conf import settings
-from langchain_core.tools import tool
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
+from langchain_core.tools import tool
+
 from integrations.models import GoogleCredential
-from contextvars import ContextVar
+
 _CURRENT_USER_ID = ContextVar("astra_current_user_id", default=None)
 def set_current_user_id(user_id):
     return _CURRENT_USER_ID.set(user_id)

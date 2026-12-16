@@ -1,7 +1,10 @@
-from django.test import TestCase,Client
 from django.contrib.auth.models import User
+from django.test import Client, TestCase
 from django.urls import reverse
+
 from .models import ChatSession
+
+
 class AssistantTests(TestCase):
     def setUp(self): self.user=User.objects.create_user(username="tester",password="StrongPass123!"); self.client=Client(); self.client.login(username="tester",password="StrongPass123!")
     def test_dashboard_requires_auth_and_loads(self): self.assertEqual(self.client.get("/").status_code,200)

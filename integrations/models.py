@@ -1,5 +1,7 @@
 from django.conf import settings
 from django.db import models
+
+
 class GoogleCredential(models.Model):
     user=models.OneToOneField(settings.AUTH_USER_MODEL,on_delete=models.CASCADE,related_name="google_credential")
     token_json=models.TextField()

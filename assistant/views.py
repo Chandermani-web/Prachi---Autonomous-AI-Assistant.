@@ -1,10 +1,17 @@
-import json, uuid
+import json
+import uuid
+
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
-from django.shortcuts import render, get_object_or_404
-from django.views.decorators.http import require_POST
+from django.shortcuts import get_object_or_404, render
 from django.utils import timezone
-from .models import ChatSession, ChatMessage, PendingAction
+from django.views.decorators.http import require_POST
+
+from .agent import get_agent
+from .models import ChatMessage, ChatSession, PendingAction
+from .tools.gmail import (execute_approved_action, reset_current_user_id,
+                          set_current_user_id)
+
 
 def health(request): return JsonResponse({"status":"ok","service":"astra-django"})
 @login_required
@@ -34,8 +41,6 @@ def chat(request):
     ChatMessage.objects.create(session=session,role="user",content=message)
     history=[{"role":m.role,"content":m.content} for m in session.messages.exclude(role="tool").order_by("created_at")[:30]]
     try:
-        from .agent import get_agent
-        from .tools.gmail import set_current_user_id, reset_current_user_id
         user_context_token=set_current_user_id(request.user.id)
         try:
             result=get_agent().invoke({"messages":history},config={"configurable":{"thread_id":str(session.id)},"recursion_limit":18})
@@ -60,7 +65,6 @@ def approve_action(request, action_id):
     action.approved=approved; action.save(update_fields=["approved"])
     if not approved: return JsonResponse({"status":"rejected"})
     try:
-        from .tools.gmail import execute_approved_action
         result=execute_approved_action(request.user.id,action.action,action.payload)
         action.executed_at=timezone.now(); action.save(update_fields=["executed_at"])
         return JsonResponse({"status":"executed","result_id":result})

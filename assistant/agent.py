@@ -1,8 +1,12 @@
 from functools import lru_cache
+
 from langgraph.prebuilt import create_react_agent
+
 from .llm import conversation_model, fallback_model
 from .prompts import ASSISTANT_PROMPT
 from .tools import ALL_TOOLS
+
+
 @lru_cache(maxsize=1)
 def get_agent():
     primary=conversation_model()
